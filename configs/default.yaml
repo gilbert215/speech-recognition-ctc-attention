@@ -1,0 +1,93 @@
+# Default hyperparameters for the hybrid CTC/attention speech transformer.
+# Override any of these from the CLI, e.g.:
+#   python scripts/train.py --config configs/default.yaml --epochs 5
+
+tokenizer:
+  path: "tokenizer.json"   # a HuggingFace `tokenizers` BPE tokenizer file
+  sos_token: "<sos>"
+  eos_token: "<eos>"
+  pad_token: "<pad>"
+
+data:
+  root: "data"              # expects {root}/{train,val,test}_partition/{feats,text}
+  train_partition: "train-clean-100"
+  val_partition: "dev-clean"
+  test_partition: "test-clean"
+  subset: 1.0
+  batch_size: 16
+  num_workers: 2
+  norm: "global_mvn"        # ['global_mvn', 'cepstral', 'none']
+  num_feats: 80
+  specaug: false
+  specaug_conf:
+    apply_freq_mask: true
+    freq_mask_width_range: 5
+    num_freq_mask: 2
+    apply_time_mask: true
+    time_mask_width_range: 40
+    num_time_mask: 2
+
+model:
+  input_dim: 80
+  d_model: 320
+  num_encoder_layers: 6
+  num_decoder_layers: 4
+  num_encoder_heads: 4
+  num_decoder_heads: 4
+  d_ff_encoder: 1280
+  d_ff_decoder: 1280
+  skip_encoder_pe: false
+  skip_decoder_pe: false
+  dropout: 0.15
+  weight_tying: false
+  max_len: 2000             # positional-encoding buffer length; must cover the longest sequence
+
+training:
+  epochs: 50
+  use_wandb: false           # set true and export WANDB_API_KEY to enable
+  wandb_project: "speech-transformer-asr"
+  wandb_entity: null
+  run_name: null
+  gradient_accumulation_steps: 1
+  grad_clip: 2.0
+  checkpoint_dir: "checkpoints"
+
+loss:
+  label_smoothing: 0.1
+  ctc_weight: 0.3            # joint loss = (1 - ctc_weight) * attention_ce + ctc_weight * ctc
+
+optimizer:
+  name: "adamw"               # sgd, adam, adamw
+  lr: 0.0005
+  weight_decay: 0.000001
+  adamw:
+    betas: [0.9, 0.999]
+    eps: 1.0e-8
+  sgd:
+    momentum: 0.9
+  adam:
+    betas: [0.9, 0.999]
+    eps: 1.0e-8
+
+scheduler:
+  name: "cosine"               # reduce_lr, cosine, cosine_warm
+  reduce_lr:
+    factor: 0.1
+    patience: 10
+    min_lr: 1.0e-7
+  cosine:
+    T_max: 50
+    eta_min: 1.0e-7
+  cosine_warm:
+    T_0: 10
+    T_mult: 10
+    eta_min: 1.0e-7
+  warmup:
+    enabled: true
+    epochs: 10
+    start_factor: 0.1
+
+recognition:
+  beam_width: 1                # 1 = greedy
+  temperature: 1.0
+  repeat_penalty: 1.0

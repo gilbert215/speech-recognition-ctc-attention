@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.venv/
+venv/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Data, tokenizer, and model artifacts (large, should not be committed)
+data/
+checkpoints/
+*.pth
+*.pt
+tokenizer.json
+predictions.csv
+model_arch.txt
+
+# Experiment tracking
+wandb/
+
+# Credentials - never commit these
+.env
+kaggle.json
+*.key
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

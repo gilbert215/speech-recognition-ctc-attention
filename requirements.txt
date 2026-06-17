@@ -1,0 +1,10 @@
+torch>=2.1
+torchaudio>=2.1
+tokenizers>=0.15
+numpy>=1.24
+pandas>=2.0
+tqdm>=4.65
+PyYAML>=6.0
+python-Levenshtein>=0.21
+wandb>=0.16  # optional, only needed if training.use_wandb is true
+pytest>=7.4  # optional, for running tests

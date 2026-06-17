@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "speech-transformer-asr"
+version = "0.1.0"
+description = "Hybrid CTC/attention encoder-decoder Transformer for speech recognition."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = [
+    "torch>=2.1",
+    "torchaudio>=2.1",
+    "tokenizers>=0.15",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "tqdm>=4.65",
+    "PyYAML>=6.0",
+    "python-Levenshtein>=0.21",
+]
+
+[project.optional-dependencies]
+logging = ["wandb>=0.16"]
+dev = ["pytest>=7.4"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
